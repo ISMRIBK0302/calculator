@@ -25,7 +25,7 @@ class Calculator:
             ("4", 2, 0, "lightblue"), ("5", 2, 1, "lightblue"), ("6", 2, 2, "lightblue"), ("*", 2, 3, "orange"),
             ("1", 3, 0, "lightblue"), ("2", 3, 1, "lightblue"), ("3", 3, 2, "lightblue"), ("-", 3, 3, "orange"),
             ("0", 4, 0, "lightblue"), (".", 4, 1, "lightblue"), ("=", 4, 2, "green"), ("+", 4, 3, "orange"),
-            ("C", 5, 0, "red")
+            ("C", 5, 0, "red"), ("←", 5, 1, "salmon")
         ]
 
         for (text, row, col, color) in buttons:
@@ -44,6 +44,10 @@ class Calculator:
                 self.entry.insert(tk.END, "エラー")
         elif char == "C":
             self.entry.delete(0, tk.END)
+        elif char == "←":
+            current = self.entry.get()
+            self.entry.delete(0, tk.END)
+            self.entry.insert(tk.END, current[:-1])
         else:
             self.entry.insert(tk.END, char)
 
